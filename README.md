@@ -1,30 +1,101 @@
-<h4 align='center'>
-🌟A two-dimensional chart demo to describe equality comparisons of common data types in JavaScript | js常见数据类型相等比较可视化demo
-</h4>
+<h1 align="center">
+<picture>
+  <source media="(max-width: 540px)" srcset="./.github/media/cover-small.png">
+  <img width="100%" src="./.github/media/cover.png" alt="JS Equality · HuberyYang Studio">
+</picture>
+</h1>
 
-<h5 align='center'>
-<a href="https://github.com/dorey/JavaScript-Equality-Table">Learn from</a> | <a href="https://github.com/dorey/JavaScript-Equality-Table">参考自</a>
-</h5>
+<p align="center">Try the same two values under four JavaScript equality rules.</p>
 
-<h5 align='center'>
-<a href="https://jsequals.huberyyang.site">Live Demo</a> | <a href="https://jsequals.huberyyang.site">在线演示</a>
-</h5>
+<p align="center"><strong>English</strong> · <a href="./README.zh-CN.md">简体中文</a>　　<strong><a href="https://jsequals.huberyyang.site/#/lab">Open playground</a></strong> · <a href="https://jsequals.huberyyang.site/#/">Matrix</a> · <a href="https://jsequals.huberyyang.site/#/cases">Cases</a> · <a href="#development">Development</a></p>
 
-## 开发与验证
+<p align="center"><a href="https://github.com/HuberyYang-Studio/equals-demo/actions/workflows/ci.yml"><img alt="CI · dev" src="https://github.com/HuberyYang-Studio/equals-demo/actions/workflows/ci.yml/badge.svg?branch=dev"></a> <a href="https://jsequals.huberyyang.site/#/"><img alt="PWA · offline" src="https://img.shields.io/badge/PWA-offline-485366?style=flat"></a> <a href="#development"><img alt="Node · 26" src="https://img.shields.io/badge/Node-26-485366?style=flat"></a> <a href="./LICENSE"><img alt="License · MIT" src="https://img.shields.io/badge/license-MIT-c89627?style=flat"></a></p>
 
-使用 Node.js 26 和 pnpm 11.22.0。在仓库根目录执行 `pnpm install --frozen-lockfile`。运行 `pnpm dev` 会自动打开浏览器，仅启动本地服务可用 `pnpm exec vite`。
+## Is 0 equal to false?
 
-- `pnpm verify` 依次运行 ESLint、Vue 类型检查、Vitest 单元及组件测试、生产构建与安装资源校验。也可分别运行 `pnpm lint`、`pnpm typecheck`、`pnpm test` 和 `pnpm build`。
-- `pnpm test:e2e` 用 Playwright 启动并检查最近构建的 `dist/`，需先运行 `pnpm verify` 或 `pnpm build`。测试使用独立无头浏览器和本地端口 4178，结束后自动关闭服务。macOS 本地优先使用已安装的 Chrome，其他环境先执行 `pnpm exec playwright install chromium`。
-- `dev` 推送和拉取请求触发验证。部署工作流在打包前执行同一套检查。无头浏览器覆盖断网重开，系统安装与真机表现另行验收。
+```text
+0 == false    // true
+0 === false   // false
+```
 
-## 功能与离线使用
+In the [playground](https://jsequals.huberyyang.site/#/lab), enter `0` and `false`. Switch from `==` to `===`. The first comparison converts `false` to the number `0`. The second stops as soon as the types differ.
 
-在同一个站点内打开 [判等矩阵](src/pages/matrix/MatrixPage.vue)、[判等实验](src/pages/experiment/LabPage.vue)和[经典案例](src/pages/cases/CasesPage.vue)，对照 `==`、`===`、`Object.is` 和 SameValueZero。内置 27 个样本，默认选择 16 个。矩阵横纵轴共用样本实例，实验可另外创建独立引用。
+### Which rule should I use?
 
-- 在 `/#/` 选格，键盘方向键移动，Esc 退出全屏或取消锁定。手机支持滑动选格、单步调整和放大。
-- 在 `/#/lab` 输入 JSON 基本值、单层数组或对象，也支持 `undefined`、`NaN`、正负无穷和 BigInt。每侧最多 1,024 个 UTF-16 码元。仅解析受支持的值，不执行用户代码。确认前可以取消编辑。
-- 从 `/#/cases` 预览案例，点击「带入实验」后才替换已确认的比较。复制链接会包含这次比较的值，避免分享敏感内容。
-- 主题、应用后的矩阵样本和模式保存在本机。实验保留在当前页面会话内，刷新会重置。使用 `pnpm build`、`pnpm preview` 在 localhost 验证生产缓存，首次联网完成缓存后可断网重开。更新可推迟，编辑期间不会自动刷新。
+| Rule          | `0` vs `false` | `NaN` vs `NaN` | `+0` vs `-0` |
+| ------------- | :------------: | :------------: | :----------: |
+| `==`          |      true      |     false      |     true     |
+| `===`         |     false      |     false      |     true     |
+| `Object.is`   |     false      |      true      |    false     |
+| SameValueZero |     false      |      true      |     true     |
 
-浏览器使用 [金眼猫 SVG](public/logo.svg)，安装图标来自 [brand/](brand/)。[生成脚本](scripts/pwa.mjs)维护唯一清单和 20 组横竖屏 iOS 启动图，Vite PWA 负责离线缓存。项目阶段证据和待验项见[进度记录](.docs/progress.md)。
+Use `===` to compare values without type conversion. Use `Object.is` when the sign of zero matters. To see why `[NaN].includes(NaN)` returns `true`, look at the SameValueZero row.
+
+## From the table to the playground
+
+### Pick a cell
+
+Select a cell in the [matrix](https://jsequals.huberyyang.site/#/) and switch rules. The matrix starts with 16 of the 27 built-in samples. Use the arrow keys to move and Esc to leave full screen or release a locked selection. On a phone, slide across the grid, move one cell at a time or zoom in.
+
+### Compare two empty objects
+
+The row and column for a given sample refer to the same object. That explains the result on the diagonal. Now enter `{}` on each side of the playground. Each input creates a separate object, so `===` returns `false`.
+
+You can enter JSON primitives, single-level arrays or objects, `undefined`, `NaN`, either infinity and BigInt values. Each input accepts up to 1,024 UTF-16 code units. The parser never executes your input. Cancel an edit to keep the last confirmed pair.
+
+### Try a saved example
+
+Preview a [case](https://jsequals.huberyyang.site/#/cases) before loading it. Your inputs change only when you load the case into the playground.
+
+> **Shared URLs include the values you entered.** Use made-up data when sharing a comparison.
+
+## Offline use
+
+The site remembers your theme, applied matrix samples and mode on this device. Reloading clears the current experiment.
+
+Let the site finish caching on the first visit. You can then reopen it offline. You can defer updates, and the page won’t reload automatically while you’re editing.
+
+To check the production cache locally, run `pnpm build` followed by `pnpm preview`. Open the localhost URL while connected and let the cache fill before going offline.
+
+## Development
+
+Use Node.js 26 and pnpm 11.22.0. Run these commands in the repository root.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm exec vite
+```
+
+Use `pnpm dev` instead of the second command if you want Vite to open a browser.
+
+| Command          | What it checks                                |
+| ---------------- | --------------------------------------------- |
+| `pnpm lint`      | ESLint                                        |
+| `pnpm typecheck` | Vue types                                     |
+| `pnpm test`      | Unit and component tests with Vitest          |
+| `pnpm build`     | Production build and installation assets      |
+| `pnpm verify`    | All four checks above, in order               |
+| `pnpm test:e2e`  | The latest build in `dist/`, using Playwright |
+
+Run `pnpm verify` or `pnpm build` before the end-to-end tests. On macOS the tests prefer an installed copy of Chrome. Elsewhere, install Chromium with `pnpm exec playwright install chromium` first. The tests start a local server on port 4178 and stop it when they finish.
+
+CI runs on pushes to `dev` and on pull requests. The deployment workflow also checks the app before packaging it. Headless tests cover reopening the app offline. Check installation and device-specific behavior on real hardware.
+
+## Source guide
+
+| Entry point                                    | Where to look                                                     |
+| ---------------------------------------------- | ----------------------------------------------------------------- |
+| [Matrix](src/pages/matrix/MatrixPage.vue)      | Sample selection and grid navigation                              |
+| [Playground](src/pages/experiment/LabPage.vue) | Inputs, comparisons and explanations                              |
+| [Cases](src/pages/cases/CasesPage.vue)         | Previewing and loading examples                                   |
+| [PWA assets](scripts/pwa.mjs)                  | Manifest and 20 pairs of portrait and landscape iOS launch images |
+
+The browser uses the [cat icon](public/logo.svg). Installation icons live in [brand/](brand/). Vite PWA handles offline caching. See the [project log](.docs/progress.md) for test coverage and open checks.
+
+## Credits
+
+The matrix draws on [Dorey’s JavaScript Equality Table](https://github.com/dorey/JavaScript-Equality-Table).
+
+---
+
+[**HuberyYang Studio**](https://github.com/HuberyYang-Studio) · [MIT](./LICENSE) © 2026 [Hubery Yang](https://github.com/Hub-yang)
