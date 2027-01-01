@@ -12,7 +12,7 @@ def mark_entry(root, flag):
     if not os.path.lexists(flag):
         return
     mark = b'    ' + MARK + b'\n'
-    need(flag.resolve() == flag and flag.is_file() and flag.read_bytes() == mark)
+    need(flag.resolve() == flag and flag.is_file() and flag.read_bytes() == MARK + b'\n')
     files = read_tree(root)
     anchor = b'    <meta charset="UTF-8" />\n'
     html = files['index.html'].replace(anchor, anchor + mark, 1)
