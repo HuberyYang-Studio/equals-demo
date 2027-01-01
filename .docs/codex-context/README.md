@@ -3,7 +3,7 @@
 ## 每次开工
 
 1. 先读本机根目录的 `AGENTS.md` 和[当前进度](../progress.md)。改动子目录前，再检查目标路径上是否有额外规则。
-2. 用 `git status --short --branch` 和 `git log -1 --oneline` 核实分支、改动和版本。默认开发分支为 `dev`。推送 `main` 会触发[部署流程](../../.github/workflows/deploy.yml)，该流程也支持手动触发。
+2. 用 `git status --short --branch` 和 `git log -1 --oneline` 核实分支、改动和版本。默认开发分支为 `dev`。应用变更合入 `main` 并通过[检查](../../.github/workflows/ci.yml)后自动发布。手动运行、重跑、单独的 README 和封面更新均不发布。
 3. 核对本次授权。历史授权不延续到新的浏览器操作、合并、推送或发布。
 
 ## 按任务查阅

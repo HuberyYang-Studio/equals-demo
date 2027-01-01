@@ -79,7 +79,7 @@ Use `pnpm dev` instead of the second command if you want Vite to open a browser.
 
 Run `pnpm verify` or `pnpm build` before the end-to-end tests. On macOS the tests prefer an installed copy of Chrome. Elsewhere, install Chromium with `pnpm exec playwright install chromium` first. The tests start a local server on port 4178 and stop it when they finish.
 
-CI checks every push and pull request. Manual runs use the same checks. Publishing is paused. Headless tests cover reopening the app offline. Check installation and device-specific behavior on real hardware.
+CI checks every push and pull request. Manual runs use the same checks. App changes deploy automatically after the checks on `main` pass. README and cover updates skip deployment. Headless tests cover reopening the app offline. Check installation and device-specific behavior on real hardware.
 
 ## Source guide
 
