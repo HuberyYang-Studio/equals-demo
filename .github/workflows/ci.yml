@@ -59,7 +59,7 @@ jobs:
           github.event_name == 'push' && github.ref == 'refs/heads/main' &&
           github.run_attempt == '1' && !github.event.forced && !github.event.created && !github.event.deleted &&
           (needs.classify.outputs.kind == 'app' ||
-           (needs.classify.outputs.kind == 'review' && github.event.before == '9b748a32b845a84889ec63fa4a67d491d3db11c4'))
+           (needs.classify.outputs.kind == 'review' && github.event.before == '033f97934c341d0573712f6c0237180f4fdd7d02'))
         with:
           name: jsequals-${{ github.sha }}-${{ github.run_id }}
           path: |
@@ -107,7 +107,7 @@ jobs:
           mode=skip
           if [[ "$EVENT" == push && "$REF" == refs/heads/main && "$ATTEMPT" == 1 &&
                 "$FORCED" == false && "$CREATED" == false && "$DELETED" == false ]]; then
-            if [[ "$BASE" == 9b748a32b845a84889ec63fa4a67d491d3db11c4 && "$KIND" != docs ]]; then
+            if [[ "$BASE" == 033f97934c341d0573712f6c0237180f4fdd7d02 && "$KIND" != docs ]]; then
               # 首次接入只核验同版制品，分类结果无法覆盖此限制。
               mode=verify
             elif [[ "$KIND" == app ]]; then
