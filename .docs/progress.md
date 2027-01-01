@@ -6,6 +6,10 @@
 
 已确认[首版产品定位与功能边界 V1.0](plans/2026-12-25-product-scope.md)、金眼猫 [V7 移动端设计](design/golden-cat-v7/index.html#mobile)、[技术方案与工程约定](plans/2026-12-25-tech-selection.md)及[七阶段重构计划](plans/2026-12-26-refactor-plan.md)。P1～P7 已完成本地实现与验证，用户已确认进入发布，线上效果与真机体验由用户验收。远程检查见 [dev CI](https://github.com/HuberyYang-Space/equals-demo/actions/workflows/ci.yml)，发布状态见 [main 部署记录](https://github.com/HuberyYang-Space/equals-demo/actions/workflows/deploy.yml)。
 
+### 发布流程接入
+
+[CI](../.github/workflows/ci.yml) 在受保护的 `main` 分支检查应用变更，部署完成后校验首页和入口资源。手动运行只检查。接入时先用原版核对整站指纹，再只给构建产物的首页加一行部署标识。标识在 Workbox 生成后写入，避免改变离线缓存脚本。静态站保留上一版供恢复。
+
 ## 已有版本与待验项
 
 - 2026-12-24 的[站点记录](../README.md)记载，金眼猫站标和桌面安装资源已接入，当时的 `pnpm lint`、`pnpm build` 和 Chrome 159 桌面交互检查通过。
